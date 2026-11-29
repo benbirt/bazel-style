@@ -16,7 +16,8 @@ git_override(
 )
 ```
 
-The [Bazel updates](https://github.com/benbirt/github-infra) workflow moves `commit` to the head of `main`.
+`scheduled-bazel-updates.yaml` in [benbirt/github-infra](https://github.com/benbirt/github-infra) moves `commit` to the
+head of `main`.
 
 In `.bazelrc`, to turn off the telemetry that aspect_rules_lint and aspect_rules_js report to Aspect (an empty value
 does not):
@@ -81,8 +82,8 @@ The settings are fixed here: a repository's own configuration files (`.editorcon
 
 ## Changing it
 
-Dependabot moves Prettier and djlint forward weekly, and the Bazel updates workflow moves Bazel, the modules and Node.
-By hand:
+Dependabot moves Prettier and djlint forward weekly, and `scheduled-bazel-updates.yaml` in
+[benbirt/github-infra](https://github.com/benbirt/github-infra) moves Bazel, the modules and Node. By hand:
 
 - Prettier's version:
   `bazel run -- @pnpm//:pnpm --dir $PWD/prettier add --save-dev --save-exact --lockfile-only prettier@<version>`.
