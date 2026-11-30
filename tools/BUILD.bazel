@@ -1,5 +1,5 @@
 load("//:defs.bzl", "style")
 
-# bazel_style formats and lints itself: //tools:format, //tools:format.check
-# and //tools:lint.
+# bazel_style uses its own macro: //tools:format, //tools:format.check,
+# //tools:lint and //tools:shared_files.
 style()

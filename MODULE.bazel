@@ -1,4 +1,4 @@
-"""bazel_style: the formatters, their settings and the Starlark lint shared by benbirt's Bazel repositories.
+"""bazel_style: formatters, their settings, Starlark lint and Bazel settings for benbirt's repositories.
 
 Use it as a dev dependency, pinned by commit:
 
@@ -14,11 +14,14 @@ and call `style()` in tools/BUILD.bazel (see README.md).
 
 module(name = "bazel_style")
 
-# Every dependency is a normal one: consumers need them all to run the
-# formatters. Consumers depend on bazel_style as a dev dependency, so none of
-# this reaches their own users.
+# Every dependency is a normal one: consumers need them all for `style()`.
+# Consumers depend on bazel_style as a dev dependency, so none of this reaches
+# their own users.
 bazel_dep(name = "aspect_rules_lint", version = "2.9.1")
 bazel_dep(name = "buildifier_prebuilt", version = "10.2.0")
+
+# write_source_files, to copy and check tools/shared.bazelrc.
+bazel_dep(name = "bazel_lib", version = "3.8.0")
 
 # gofmt comes from the host Go SDK the build already has: the root module's,
 # else the first dependency's, else rules_go's default SDK. rules_lint brings

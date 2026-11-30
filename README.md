@@ -1,7 +1,7 @@
 # bazel-style
 
-The formatters, their settings and the Starlark lint shared by benbirt's Bazel repositories, as one Bazel module,
-`bazel_style`. A repository calls one macro instead of keeping its own formatter setup and configuration files.
+The formatters, their settings, Starlark lint and shared Bazel settings for benbirt's Bazel repositories, as one Bazel
+module, `bazel_style`. A repository calls one macro instead of keeping its own formatter setup and configuration files.
 
 ## Using it
 
@@ -17,14 +17,17 @@ git_override(
 ```
 
 `scheduled-bazel-updates.yaml` in [benbirt/github-infra](https://github.com/benbirt/github-infra) moves `commit` to the
-head of `main`.
+head of `main` and runs `//tools:shared_files`, so the pull request carries any change to `tools/shared.bazelrc`.
 
-In `.bazelrc`, to turn off the telemetry that aspect_rules_lint and aspect_rules_js report to Aspect (an empty value
-does not):
+At the top of `.bazelrc`, before any repository-specific settings so that later lines can override them:
 
 ```
-common --repo_env=ASPECT_TOOLS_TELEMETRY=-all
+import %workspace%/tools/shared.bazelrc
 ```
+
+[`bazelrc/shared.bazelrc`](bazelrc/shared.bazelrc) enables platform-specific config and strict action env, turns off
+Aspect's telemetry, prints output for failing tests and loads `.bazelrc.user` if present for local settings; list
+`.bazelrc.user` in `.gitignore`.
 
 In `tools/BUILD.bazel`:
 
@@ -38,12 +41,15 @@ To use another formatter for a language, pass it under rules_lint's name for tha
 `style(terraform = "@rules_tofu//tofu")` in a repository that has rules_tofu. It runs with rules_lint's flags, without
 bazel_style's.
 
-`style()` creates three targets:
+`style()` creates four targets:
 
 - `bazel run //tools:format` formats every file git tracks, by language.
 - `bazel run //tools:format.check` fails if any file would change.
 - `bazel run //tools:lint` fails on any buildifier warning or formatting difference in a Starlark file, untracked files
   included.
+- `bazel run //tools:shared_files` copies `bazelrc/shared.bazelrc` to `tools/shared.bazelrc`, since Bazel cannot import
+  a `.bazelrc` from another module. `bazel test //...` runs `//tools:shared_files_test`, which fails while the copy
+  differs and prints the command to update it.
 
 To leave a file as it is, give it the `rules-lint-ignored` attribute in `.gitattributes`. To accept a lint warning,
 add `# buildifier: disable=<warning>` with the reason.
