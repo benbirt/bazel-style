@@ -1,7 +1,9 @@
 name: CI
 
-# Formats and lints this repository with its own style(), and checks style()
-# in a consumer workspace (tests/fixture) with tests/fixture_test.sh.
+# Runs actionlint, `bazel test //...`, //tools:format.check, //tools:lint and
+# tests/fixture_test.sh via .github/actions/bazel-ci in
+# https://github.com/benbirt/github-infra. The `test` job is the check the
+# repository's ruleset requires.
 
 on:
   push:
@@ -20,17 +22,6 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: benbirt/github-infra/.github/actions/bazel-ci@3bb253c052bc4a8b582a279b43329feeca0923fe # v2.1.0
         with:
-          persist-credentials: false
-      - uses: bazel-contrib/setup-bazel@f34d6a05eae3c24acab7fa54587492daeaeffdab # 0.19.2
-        with:
-          bazelisk-cache: true
-          disk-cache: ${{ github.workflow }}
-          repository-cache: true
-      - name: Check formatting
-        run: bazel run //tools:format.check
-      - name: Lint Starlark
-        run: bazel run //tools:lint
-      - name: Test style() in a consumer
-        run: tests/fixture_test.sh
+          extra: tests/fixture_test.sh
