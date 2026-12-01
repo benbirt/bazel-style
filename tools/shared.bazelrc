@@ -1,5 +1,5 @@
 # Bazel settings shared by benbirt's repositories. Copied to
-# tools/shared.bazelrc in each repository by `bazel run //tools:shared_files`;
+# tools/shared.bazelrc in each repository by `bazel run //tools:bazelrc`;
 # edit bazelrc/shared.bazelrc in benbirt/bazel-style, not the copy.
 
 common --enable_platform_specific_config

@@ -9,19 +9,22 @@ Use it as a dev dependency, pinned by commit:
         remote = "https://github.com/benbirt/bazel-style.git",
     )
 
-and call `style()` in tools/BUILD.bazel (see README.md).
+Call `style()` in tools/BUILD.bazel for formatting and lint, and copy
+`@bazel_style//bazelrc:shared.bazelrc` with `write_source_files` (see
+README.md).
 """
 
 module(name = "bazel_style")
 
-# Every dependency is a normal one: consumers need them all for `style()`.
+# The dependencies `style()` uses are normal ones so consumers inherit them.
 # Consumers depend on bazel_style as a dev dependency, so none of this reaches
 # their own users.
 bazel_dep(name = "aspect_rules_lint", version = "2.9.1")
 bazel_dep(name = "buildifier_prebuilt", version = "10.2.0")
 
-# write_source_files, to copy and check tools/shared.bazelrc.
-bazel_dep(name = "bazel_lib", version = "3.8.0")
+# write_source_files, for this repository's own tools/shared.bazelrc; a dev
+# dependency because consumers load bazel_lib themselves.
+bazel_dep(name = "bazel_lib", version = "3.8.0", dev_dependency = True)
 
 # gofmt comes from the host Go SDK the build already has: the root module's,
 # else the first dependency's, else rules_go's default SDK. rules_lint brings
