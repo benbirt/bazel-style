@@ -59,7 +59,7 @@ pnpm = use_extension("@aspect_rules_js//npm:extensions.bzl", "pnpm", dev_depende
 use_repo(pnpm, "pnpm")
 
 # djlint, from PyPI as pinned in djlint/requirements.txt.
-bazel_dep(name = "rules_python", version = "2.5.1")
+bazel_dep(name = "rules_python", version = "2.5.2")
 
 python = use_extension("@rules_python//python/extensions:python.bzl", "python")
 
