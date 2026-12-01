@@ -1,7 +1,7 @@
 # bazel-style
 
-The formatters, their settings and the Starlark lint shared by benbirt's Bazel repositories, as one Bazel module,
-`bazel_style`. A repository calls one macro instead of keeping its own formatter setup and configuration files.
+The formatters, their settings, Starlark lint and shared Bazel settings for benbirt's Bazel repositories, as one Bazel
+module, `bazel_style`. A repository calls one macro instead of keeping its own formatter setup and configuration files.
 
 ## Using it
 
@@ -14,16 +14,6 @@ git_override(
     commit = "<commit>",
     remote = "https://github.com/benbirt/bazel-style.git",
 )
-```
-
-`scheduled-bazel-updates.yaml` in [benbirt/github-infra](https://github.com/benbirt/github-infra) moves `commit` to the
-head of `main`.
-
-In `.bazelrc`, to turn off the telemetry that aspect_rules_lint and aspect_rules_js report to Aspect (an empty value
-does not):
-
-```
-common --repo_env=ASPECT_TOOLS_TELEMETRY=-all
 ```
 
 In `tools/BUILD.bazel`:
@@ -47,6 +37,36 @@ bazel_style's.
 
 To leave a file as it is, give it the `rules-lint-ignored` attribute in `.gitattributes`. To accept a lint warning,
 add `# buildifier: disable=<warning>` with the reason.
+
+### Shared Bazel settings
+
+Bazel cannot import a `.bazelrc` from another module, so each repository copies
+[`bazelrc/shared.bazelrc`](bazelrc/shared.bazelrc) to `tools/shared.bazelrc` with `write_source_files` from `bazel_lib`
+(add a `bazel_dep` on `bazel_lib` in `MODULE.bazel`). In `tools/BUILD.bazel`:
+
+```starlark
+load("@bazel_lib//lib:write_source_files.bzl", "write_source_files")
+
+write_source_files(
+    name = "bazelrc",
+    files = {"shared.bazelrc": "@bazel_style//bazelrc:shared.bazelrc"},
+)
+```
+
+`bazel run //tools:bazelrc` writes `tools/shared.bazelrc`; `bazel test //...` runs the `//tools:bazelrc_test` target
+that `write_source_files` generates, which fails while the copy differs and prints that command.
+`scheduled-bazel-updates.yaml` in [benbirt/github-infra](https://github.com/benbirt/github-infra) moves `bazel_style`'s
+`commit` to the head of `main` and runs every `write_source_file` target after an update, so the pull request carries
+any change to `tools/shared.bazelrc`.
+
+At the top of `.bazelrc`, before any repository-specific settings so that later lines can override them:
+
+```
+import %workspace%/tools/shared.bazelrc
+```
+
+`shared.bazelrc` enables platform-specific config and strict action env, turns off Aspect's telemetry, prints output
+for failing tests and loads `.bazelrc.user` if present for local settings; list `.bazelrc.user` in `.gitignore`.
 
 ## What it formats
 

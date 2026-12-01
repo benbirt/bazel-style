@@ -1,5 +1,13 @@
+load("@bazel_lib//lib:write_source_files.bzl", "write_source_files")
 load("//:defs.bzl", "style")
 
 # bazel_style formats and lints itself: //tools:format, //tools:format.check
 # and //tools:lint.
 style()
+
+# bazel_style uses its own shared Bazel settings: `bazel run //tools:bazelrc`
+# updates tools/shared.bazelrc and //tools:bazelrc_test checks it.
+write_source_files(
+    name = "bazelrc",
+    files = {"shared.bazelrc": "//bazelrc:shared.bazelrc"},
+)
