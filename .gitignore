@@ -1,3 +1,4 @@
 /bazel-*
 /tests/fixture/bazel-*
 /tests/fixture/MODULE.bazel.lock
+.bazelrc.user
