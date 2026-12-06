@@ -55,7 +55,7 @@ write_source_files(
 
 `bazel run //tools:bazelrc` writes `tools/shared.bazelrc`; `bazel test //...` runs the `//tools:bazelrc_test` target
 that `write_source_files` generates, which fails while the copy differs and prints that command.
-`scheduled-bazel-updates.yaml` in [benbirt/github-infra](https://github.com/benbirt/github-infra) moves `bazel_style`'s
+`scheduled-bazel-updates.yml` in [benbirt/github-infra](https://github.com/benbirt/github-infra) moves `bazel_style`'s
 `commit` to the head of `main` and runs every `write_source_file` target after an update, so the pull request carries
 any change to `tools/shared.bazelrc`.
 
@@ -102,7 +102,7 @@ The settings are fixed here: a repository's own configuration files (`.editorcon
 
 ## Changing it
 
-Dependabot moves Prettier and djlint forward weekly, and `scheduled-bazel-updates.yaml` in
+Dependabot moves Prettier and djlint forward weekly, and `scheduled-bazel-updates.yml` in
 [benbirt/github-infra](https://github.com/benbirt/github-infra) moves Bazel, the modules and Node. By hand:
 
 - Prettier's version:
