@@ -3,8 +3,10 @@
 # on auto-merge so they merge once CI passes, and each consumer picks them up
 # through its own Bazel updates pull request.
 #
-# Not covered here: .bazelversion, the Bazel modules and the Node version,
-# which scheduled-bazel-updates.yml in benbirt/github-infra advances.
+# Not covered here: .bazelversion, the Bazel modules, the Node version and
+# djlint's requirements, which scheduled-bazel-updates.yml in
+# benbirt/github-infra advances. Updating djlint/requirements.txt requires
+# refreshing MODULE.bazel.lock in the same commit.
 version: 2
 updates:
   # prettier/package.json and its pnpm lock.
@@ -16,17 +18,6 @@ updates:
       default-days: 3
     groups:
       prettier:
-        patterns: ["*"]
-
-  # djlint/requirements.txt (with requirements.in), written by uv.
-  - package-ecosystem: pip
-    directory: /djlint
-    schedule:
-      interval: weekly
-    cooldown:
-      default-days: 3
-    groups:
-      djlint:
         patterns: ["*"]
 
   - package-ecosystem: github-actions

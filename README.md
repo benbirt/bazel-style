@@ -102,8 +102,8 @@ The settings are fixed here: a repository's own configuration files (`.editorcon
 
 ## Changing it
 
-Dependabot moves Prettier and djlint forward weekly, and `scheduled-bazel-updates.yml` in
-[benbirt/github-infra](https://github.com/benbirt/github-infra) moves Bazel, the modules and Node. By hand:
+Dependabot moves Prettier forward weekly, and `scheduled-bazel-updates.yml` in
+[benbirt/github-infra](https://github.com/benbirt/github-infra) moves Bazel, the modules, Node and djlint. By hand:
 
 - Prettier's version:
   `bazel run -- @pnpm//:pnpm --dir $PWD/prettier add --save-dev --save-exact --lockfile-only prettier@<version>`.
