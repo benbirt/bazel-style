@@ -20,7 +20,7 @@ module(name = "bazel_style")
 # Consumers depend on bazel_style as a dev dependency, so none of this reaches
 # their own users.
 bazel_dep(name = "aspect_rules_lint", version = "2.9.1")
-bazel_dep(name = "buildifier_prebuilt", version = "10.2.0")
+bazel_dep(name = "buildifier_prebuilt", version = "10.3.0")
 
 # write_source_files, for this repository's own tools/shared.bazelrc; a dev
 # dependency because consumers load bazel_lib themselves.
