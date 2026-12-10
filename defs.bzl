@@ -70,7 +70,7 @@ def style(**formatters):
 
     format_multirun(
         name = "format",
-        **attrs
+        **attrs,
     )
 
     buildifier(
