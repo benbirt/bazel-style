@@ -2,7 +2,6 @@
 
 load("@aspect_rules_lint//format:defs.bzl", "format_multirun")
 load("@buildifier_prebuilt//:rules.bzl", "buildifier")
-load("@go_host_compatible_sdk_label//:defs.bzl", "HOST_COMPATIBLE_SDK")
 
 # shfmt's style as flags: two-space indentation and indented case branches.
 # Given any printer flag, shfmt reads no .editorconfig.
@@ -13,7 +12,7 @@ _SHFMT_STYLE = ["-i", "2", "-ci"]
 _FORMATTERS = {
     # Also LESS and SCSS.
     "css": {"tool": Label("//prettier")},
-    "go": {"tool": HOST_COMPATIBLE_SDK.same_package_label("bin/gofmt")},
+    "go": {"tool": Label("//gofmt")},
     "html": {
         "tool": Label("//djlint"),
         # djlint's flags for templates, as rules_lint passes them for "HTML Jinja".
