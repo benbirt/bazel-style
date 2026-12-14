@@ -1,1 +1,6 @@
-exports_files(["configured_tool.sh.tpl"])
+# An implicit attribute needs a declared target; only the configured_tool
+# rule, defined in this package, reads the template.
+exports_files(
+    ["configured_tool.sh.tpl"],
+    visibility = ["//visibility:private"],
+)

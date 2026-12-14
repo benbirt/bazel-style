@@ -1,1 +1,2 @@
-exports_files(["defs.bzl"])
+# No bzl_library for defs.bzl: it loads @buildifier_prebuilt//:rules.bzl, whose
+# bzl_library and source file are both private to buildifier_prebuilt.
