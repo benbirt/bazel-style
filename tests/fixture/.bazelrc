@@ -1,1 +1,4 @@
 common --repo_env=ASPECT_TOOLS_TELEMETRY=-all
+
+# As in bazelrc/shared.bazelrc: style() must work with it.
+common --incompatible_no_implicit_file_export

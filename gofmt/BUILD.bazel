@@ -1,0 +1,8 @@
+load("@go_host_compatible_sdk_label//:defs.bzl", "HOST_COMPATIBLE_SDK")
+load("//private:sdk_gofmt.bzl", "sdk_gofmt")
+
+sdk_gofmt(
+    name = "gofmt",
+    tools = HOST_COMPATIBLE_SDK.same_package_label("tools"),
+    visibility = ["//visibility:public"],
+)
